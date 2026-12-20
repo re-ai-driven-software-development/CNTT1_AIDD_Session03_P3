@@ -18,13 +18,12 @@ function upcoming(tasks, now, days) {
   const day = k => todayLocal(new Date(now.getFullYear(), now.getMonth(), now.getDate() + k));
   return tasks.filter(t => !t.done && t.due >= day(1) && t.due <= day(days));
 }
-// Ngày hạn ghi đủ ngày/tháng/năm cho rõ.
-const dm = s => `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}`;
+const dm = s => `${s.slice(8, 10)}/${s.slice(5, 7)}`;
 function weeklyReport(tasks, now) {
   const done = tasks.filter(t => t.done).length;
   const byOwner = overdueByOwner(tasks, now).map(([name, n]) => `- ${name}: ${n}`);
   const soon = upcoming(tasks, now, 3).map(t => `- ${t.title} · ${t.owner ?? 'Chưa giao'} · ${dm(t.due)}`);
-  const free = tasks.filter(t => !t.owner).map(t => `- ${t.title} · ${dm(t.due)}`);
+  const free = tasks.filter(t => !t.done && !t.owner).map(t => `- ${t.title} · ${dm(t.due)}`);
   return [
     `Báo cáo tuần đến ${now.toLocaleDateString('vi-VN')}`,
     `Tổng số việc: ${tasks.length}`,
